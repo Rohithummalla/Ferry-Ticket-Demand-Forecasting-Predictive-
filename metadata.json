@@ -1,0 +1,24 @@
+{
+  "frequency": "15min",
+  "horizons_steps": {
+    "1": "15 minutes",
+    "2": "30 minutes",
+    "4": "1 hour",
+    "8": "2 hours"
+  },
+  "targets": [
+    "Sales Count",
+    "Redemption Count"
+  ],
+  "last_observed_timestamp": "2026-12-01 23:30:00",
+  "best_models": {
+    "Sales Count|1": "Gradient Boosting",
+    "Sales Count|2": "Gradient Boosting",
+    "Sales Count|4": "Gradient Boosting",
+    "Sales Count|8": "Random Forest",
+    "Redemption Count|1": "Random Forest",
+    "Redemption Count|2": "Random Forest",
+    "Redemption Count|4": "Random Forest",
+    "Redemption Count|8": "Random Forest"
+  }
+}
