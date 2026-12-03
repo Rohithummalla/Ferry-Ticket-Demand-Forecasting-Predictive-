@@ -1,0 +1,33 @@
+Target,Horizon,,MAE,Model,MAPE (%)
+Redemption Count,1 hour,Random Forest,15.66054404,59.21727442,113.2494189
+Redemption Count,1 hour,Gradient Boosting,16.28338103,59.49382223,123.8144882
+Redemption Count,1 hour,Naive,20.66861809,78.71268204,116.5789072
+Redemption Count,1 hour,Moving Average (4),21.66319024,69.64287135,132.2646575
+Redemption Count,15 minutes,Random Forest,14.59347269,57.42040981,105.1877063
+Redemption Count,15 minutes,Gradient Boosting,14.87989587,57.46923514,112.8365664
+Redemption Count,15 minutes,Moving Average (4),15.86538477,60.63334531,103.3295948
+Redemption Count,15 minutes,Naive,17.37490769,72.81047889,117.8859964
+Redemption Count,2 hours,Random Forest,17.5536874,62.44702593,129.4154107
+Redemption Count,2 hours,Gradient Boosting,18.29308249,62.4811291,140.8245691
+Redemption Count,2 hours,Naive,28.60339403,90.59817372,156.0363618
+Redemption Count,2 hours,Moving Average (4),30.60071839,84.43699977,183.4940054
+Redemption Count,30 minutes,Random Forest,14.92782995,58.1124215,107.3118431
+Redemption Count,30 minutes,Gradient Boosting,15.19620554,58.06416045,115.6746174
+Redemption Count,30 minutes,Moving Average (4),17.70840527,63.50295208,110.7989162
+Redemption Count,30 minutes,Naive,18.55413818,74.87187259,114.7002183
+Sales Count,1 hour,Gradient Boosting,15.63567324,64.93835219,133.9663808
+Sales Count,1 hour,Random Forest,15.70909491,65.02306329,122.7674703
+Sales Count,1 hour,Naive,20.80061179,87.58039459,123.2370141
+Sales Count,1 hour,Moving Average (4),21.28564161,74.82614898,138.737905
+Sales Count,15 minutes,Gradient Boosting,14.45524031,63.60147829,116.4683403
+Sales Count,15 minutes,Random Forest,14.50471672,63.72767583,105.2159904
+Sales Count,15 minutes,Moving Average (4),16.00266665,67.66957385,98.9241918
+Sales Count,15 minutes,Naive,17.01197627,81.80788269,93.40663533
+Sales Count,2 hours,Random Forest,17.04029204,66.67223644,135.5589453
+Sales Count,2 hours,Gradient Boosting,17.14130134,66.62042179,146.3714878
+Sales Count,2 hours,Naive,27.7678574,95.47902281,173.2351684
+Sales Count,2 hours,Moving Average (4),29.08277289,84.87019491,192.8287323
+Sales Count,30 minutes,Gradient Boosting,14.77252586,64.0717742,123.8737184
+Sales Count,30 minutes,Random Forest,14.87053635,63.96215893,112.7913649
+Sales Count,30 minutes,Moving Average (4),17.67063764,70.06539441,113.0613853
+Sales Count,30 minutes,Naive,18.33489006,83.26879185,106.1011056
