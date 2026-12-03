@@ -1,199 +1,193 @@
-
-An end-to-end machine learning project that forecasts Toronto Island Ferry ticket sales and redemptions at 15-minute, 30-minute, 1-hour, and 2-hour intervals.
 # ⛴️ Short-Term Ferry Ticket Demand Forecasting & Predictive Decision Support System
 
-An end-to-end Machine Learning project that predicts short-term Toronto Island Ferry ticket sales and redemptions using time-series forecasting and predictive analytics.
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
 
-The system forecasts demand for the next **15 minutes, 30 minutes, 1 hour, and 2 hours** and provides an interactive Streamlit dashboard to visualize predictions, analyze historical demand, and compare machine learning models.
+An end-to-end machine learning project that forecasts **Toronto Island Ferry** ticket sales and redemptions for the next **15 minutes, 30 minutes, 1 hour and 2 hours**, delivered through an interactive Streamlit dashboard with uncertainty bands and built-in backtesting.
 
-## 📌 Project Overview
+🔗 **Live demo:** `<add Streamlit Community Cloud link>`
 
-Ferry operators need to understand short-term passenger demand to make better operational decisions and manage resources efficiently.
+![Demand forecast on real ferry data](reports/figures/forecast_real_data.png)
 
-This project uses historical ferry ticket sales and redemption data to develop machine learning models that forecast upcoming demand and support data-driven decision-making.
+---
 
-## 🎯 Project Objectives
+## 📌 Problem Statement
 
-- Analyze historical ferry ticket sales and redemption patterns.
-- Forecast short-term ticket demand at multiple time horizons.
-- Build and compare machine learning models.
-- Evaluate forecasting performance using standard regression metrics.
-- Estimate uncertainty ranges for predictions.
-- Develop an interactive dashboard using Streamlit.
+Ferry operations to Toronto Island Park need anticipatory decisions, not just historical reports. Without short-term forecasts, responses to demand spikes are reactive, which raises the risk of congestion, delays and safety issues.
 
-## 📊 Dataset Description
+This project turns more than a decade of 15-minute ticket data into forward-looking intelligence that supports:
 
-**Dataset:** Toronto Island Ferry Ticket Counts
+- Proactive ferry scheduling
+- Staff readiness
+- Crowd management
+- Safety preparedness during sudden demand spikes
 
-The dataset contains time-based ferry ticket information.
+## 🎯 Objectives
+
+| Primary | Secondary |
+|---|---|
+| Forecast short-term ticket sales and redemptions | Quantify prediction uncertainty |
+| Predict demand for 15-minute to 2-hour windows | Support proactive operational planning |
+| Compare baseline and machine-learning approaches | Demonstrate ML deployment via Streamlit |
+
+## 📊 Dataset
+
+**Source:** [City of Toronto Open Data: Toronto Island Ferry Ticket Counts](https://open.toronto.ca/dataset/toronto-island-ferry-ticket-counts/) (Toronto Parks, Forestry & Recreation)
 
 | Column | Description |
 |---|---|
-| `_id` | Unique record identifier |
-| `Timestamp` | End time of each 15-minute interval |
-| `Sales Count` | Number of tickets sold |
-| `Redemption Count` | Number of tickets redeemed |
+| `_id` | Unique row identifier |
+| `Timestamp` | End time of the 15-minute interval |
+| `Sales Count` | Tickets sold in the interval |
+| `Redemption Count` | Tickets redeemed in the interval |
 
-## 🔍 Project Workflow
+> Check the dataset's open-data licence before redistributing the raw file.
 
-1. **Data Collection:** Obtain historical Toronto Island Ferry ticket data.
-2. **Data Preprocessing:** Handle missing values, duplicates, timestamps, and data consistency.
-3. **Exploratory Data Analysis:** Identify trends, patterns, and demand fluctuations.
-4. **Feature Engineering:** Create lag features, rolling statistics, and time-based features.
-5. **Model Development:** Train machine learning models for multiple forecast horizons.
-6. **Model Evaluation:** Compare model performance using MAE, RMSE, and MAPE.
-7. **Forecasting:** Generate short-term demand predictions and approximate uncertainty bands.
-8. **Dashboard Development:** Build an interactive Streamlit dashboard.
+## 🔬 Methodology
 
-## 🤖 Machine Learning Models
+1. **Time-series preparation:** datetime index, chronological ordering, missing 15-minute intervals handled.
+2. **Feature engineering:** lag features, rolling statistics, same-time-yesterday and last-week values, weekly demand profile, and calendar features (hour, day of week, month, weekend).
+3. **Train/test strategy:** chronological split, with no random shuffling.
+4. **Multi-horizon forecasting:** one direct model per horizon.
 
-The project compares the following forecasting approaches:
+   | Horizon | Steps ahead (15 min each) |
+   |---|---:|
+   | 15 minutes | 1 |
+   | 30 minutes | 2 |
+   | 1 hour | 4 |
+   | 2 hours | 8 |
 
-- Naive Forecasting
-- Moving Average
-- Random Forest Regressor
-- Gradient Boosting Regressor
+5. **Evaluation:** MAE, RMSE and MAPE per model, per target and per horizon.
+6. **Uncertainty:** 90% prediction intervals built from each model's out-of-sample errors over the previous 7 days.
 
-Models are evaluated using a chronological train-test split to preserve time-series ordering.
+## 🤖 Models
 
-## ⏱️ Forecasting Horizons
+| Type | Model | Status |
+|---|---|---|
+| Baseline | Naïve forecast | ✅ |
+| Baseline | Moving average (4 intervals) | ✅ |
+| Linear | Ridge Regression (direct multi-horizon) | ✅ in dashboard |
+| Machine learning | Random Forest Regressor | ✅ |
+| Machine learning | Gradient Boosting Regressor | ✅ |
+| Machine learning | XGBoost | 🔜 Planned |
+| Time series | ARIMA / SARIMA | 🔜 Planned |
+| Time series | Facebook Prophet | 🔜 Planned |
 
-| Forecast Horizon | Prediction Steps |
-|---|---:|
-| 15 Minutes | 1 |
-| 30 Minutes | 2 |
-| 1 Hour | 4 |
-| 2 Hours | 8 |
+## 📈 Results
 
-Each step represents a 15-minute interval.
+Test-set **MAE** (tickets per 15-minute interval; lower is better). Best model per column in **bold**. Full metrics including RMSE and MAPE are in [`reports/model_evaluation.csv`](reports/model_evaluation.csv).
 
-## 📈 Evaluation Metrics
+**Redemption Count**
 
-- **MAE (Mean Absolute Error):** Measures average absolute prediction error.
-- **RMSE (Root Mean Squared Error):** Penalizes larger prediction errors.
-- **MAPE (Mean Absolute Percentage Error):** Measures percentage-based prediction error where actual values are nonzero.
+| Model | 15 min | 30 min | 1 hour | 2 hours |
+|---|---:|---:|---:|---:|
+| Naïve | 17.37 | 18.55 | 20.67 | 28.60 |
+| Moving Average (4) | 15.87 | 17.71 | 21.66 | 30.60 |
+| Random Forest | **14.59** | **14.93** | **15.66** | **17.55** |
+| Gradient Boosting | 14.88 | 15.20 | 16.28 | 18.29 |
+
+**Sales Count**
+
+| Model | 15 min | 30 min | 1 hour | 2 hours |
+|---|---:|---:|---:|---:|
+| Naïve | 17.01 | 18.33 | 20.80 | 27.77 |
+| Moving Average (4) | 16.00 | 17.67 | 21.29 | 29.08 |
+| Random Forest | 14.50 | 14.87 | 15.71 | **17.04** |
+| Gradient Boosting | **14.46** | **14.77** | **15.64** | 17.14 |
+
+**Key findings**
+
+- Tree-based models beat the naïve baseline at every horizon, by roughly **15–19% at 15 minutes** and up to **~39% at 2 hours**.
+- Baseline error grows quickly with horizon (naïve MAE rises from about 17 to 28), while Random Forest and Gradient Boosting degrade much more slowly (about 14.5 to 17.5). The longer the horizon, the more the learned models help.
+- A 4-interval moving average is *worse* than naïve at 1 and 2 hours, so simple smoothing does not capture the daily demand cycle.
+- Random Forest and Gradient Boosting are within about 0.3 MAE of each other almost everywhere. Neither is clearly better.
+- RMSE is about 4× MAE, which means errors are dominated by a small number of large demand peaks. This is the main area to improve.
+
+> **Note on MAPE:** ferry counts are close to zero overnight, which inflates MAPE (above 100% here). MAE, RMSE and WAPE are more reliable for this data, and the dashboard reports WAPE.
 
 ## 🖥️ Streamlit Dashboard
 
-The dashboard provides:
+**Features**
 
-- Historical ticket sales visualization.
-- Historical ticket redemption visualization.
-- Short-term demand predictions.
-- Multiple forecast horizon selection.
-- Machine learning model selection.
-- Approximate prediction uncertainty bands.
-- Model performance comparison.
-- Interactive historical data analysis.
+- Data source: demo (synthetic) data, a CSV from `ferry_artifacts/`, or your own uploaded CSV
+- Choose the timestamp and demand columns, and aggregate to 15 minutes by sum or mean
+- Pick the forecast origin (date and time), horizon (15 min to 2 h) and model
+- KPI cards: next 15-minute forecast, peak in horizon, total expected demand, 90% interval
+- Three tabs: **Demand Forecast**, **Model Comparison**, **Predicted vs Actual**
+- Trailing 72-hour backtest, scatter plot and error distribution
 
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
+| Predicted vs actual (selected window) | Trailing 72 h backtest |
 |---|---|
-| Python | Programming language |
-| Pandas | Data manipulation |
-| NumPy | Numerical computing |
-| Matplotlib & Seaborn | Data visualization |
-| Scikit-learn | Machine learning |
-| Joblib | Model serialization |
-| Streamlit | Interactive dashboard |
-| Google Colab | Model development and experimentation |
-| Git & GitHub | Version control |
+| ![Window](reports/figures/predicted_vs_actual_window.png) | ![Backtest](reports/figures/backtest_72h.png) |
+
+![Scatter and error distribution](reports/figures/scatter_error_distribution.png)
+
+> The Ridge Regression screenshots above use the dashboard's **synthetic demo data** to illustrate the interface. Their metrics are not results on the real ferry dataset; see the Results section for those.
+
+## 🚀 Getting Started
+
+```bash
+git clone https://github.com/Rohithummalla/ferry-ticket-demand-forecasting.git
+cd ferry-ticket-demand-forecasting
+
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Open `http://localhost:8501`. To retrain the models, run `Ferry_Ticket_Demand_Forecasting_Colab.ipynb` in Jupyter or Google Colab.
 
 ## 📁 Project Structure
 
 ```text
 ferry-ticket-demand-forecasting/
-│
-├── app.py
-├── cleaned_ferry_data.csv
-├── ferry_models.joblib
-├── model_evaluation.csv
-├── metadata.json
-├── latest_forecasts.csv
-│
-├── Ferry_Ticket_Demand_Forecasting_Colab.ipynb
-│
+├── app.py                                        # Streamlit dashboard
+├── requirements.txt
 ├── README.md
-└── requirements.txt
+├── Ferry_Ticket_Demand_Forecasting_Colab.ipynb   # EDA, features, training
+├── ferry_artifacts/                              # Outputs used by the dashboard
+│   ├── cleaned_ferry_data.csv
+│   ├── ferry_models.joblib
+│   ├── metadata.json
+│   └── latest_forecasts.csv
+└── reports/
+    ├── model_evaluation.csv
+    └── figures/                                  # Dashboard screenshots
 ```
 
-*Note: Generated model files and datasets may be stored separately or excluded from GitHub if they are large.*
+## 🛠️ Tech Stack
 
-## ⚙️ Installation and Setup
+Python · Pandas · NumPy · Scikit-learn · Matplotlib · Seaborn · Joblib · Streamlit · Google Colab · Git/GitHub
 
-### 1. Clone the repository
+## 🗺️ Roadmap
 
-```bash
-git clone https://github.com/YOUR-USERNAME/ferry-ticket-demand-forecasting.git
-```
+- [ ] Add Ridge Regression to the offline evaluation table
+- [ ] Add SARIMA and Prophet models
+- [ ] Add XGBoost
+- [ ] Rolling-origin (walk-forward) validation
+- [ ] Operational KPIs: peak miss rate, error drift, band width, forecast lead time
+- [ ] Add weather and holiday features to improve peak prediction
+- [ ] Deploy to Streamlit Community Cloud
+- [ ] Research paper and executive summary in `reports/`
 
-### 2. Navigate to the project directory
+## ⚠️ Limitations
 
-```bash
-cd ferry-ticket-demand-forecasting
-```
+- Forecasts use historical patterns only; weather, events and holidays are not yet features.
+- Uncertainty bands are residual-based approximations, not formal prediction intervals.
+- Large demand peaks are still under-predicted (RMSE is about 4× MAE).
 
-### 3. Install dependencies
+## 👤 Author
 
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the Streamlit dashboard
-
-```bash
-streamlit run app.py
-```
-
-### 5. Open the dashboard
-
-Open the local URL displayed in your terminal:
-
-```text
-http://localhost:8501
-```
-
-## 📦 Requirements
-
-Create a `requirements.txt` file containing:
-
-```text
-streamlit
-pandas
-numpy
-scikit-learn
-joblib
-matplotlib
-seaborn
-```
-
-## 📌 Expected Outcomes
-
-- Short-term ferry ticket sales and redemption forecasts.
-- Comparison of different machine learning algorithms.
-- Evaluation of forecasting accuracy across multiple horizons.
-- Visualization of historical and predicted demand.
-- Data-driven insights to support ferry operational planning.
-
-## 🚀 Future Enhancements
-
-- Integrate real-time ferry ticket data.
-- Experiment with XGBoost and advanced time-series models.
-- Improve uncertainty estimation and prediction intervals.
-- Deploy the dashboard to Streamlit Community Cloud.
-- Add automated model retraining and performance monitoring.
-
-## 👨‍💻 Author
-
-**Rohith**
-
-B.Tech | Machine Learning & Data Analytics Project
+**Rohith Hummalla**, B.Tech, Machine Learning & Data Analytics
+[GitHub](https://github.com/Rohithummalla) · [LinkedIn](https://www.linkedin.com/in/rohithummalla) .email@rohithummalla@gmail.com
 
 ## 📄 License
 
-This project is intended for educational, research, and demonstration purposes. Check the original dataset's terms of use before redistributing the data.
+MIT License for educational and demonstration use. The dataset remains subject to the City of Toronto Open Data licence.
 
----
+## 🙏 Acknowledgements
 
-⭐ If you find this project interesting, consider giving the repository a star!
+City of Toronto Open Data (Parks, Forestry & Recreation) · Unified Mentor
