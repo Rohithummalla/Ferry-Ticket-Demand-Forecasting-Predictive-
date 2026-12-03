@@ -4,6 +4,9 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-orange)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red)
 
+<img width="1864" height="900" alt="Screenshot 2026-12-02 165757" src="https://github.com/user-attachments/assets/a7e3fc68-9f3b-4fec-8f86-e71302921c9a" />
+
+
 An end-to-end machine learning project that forecasts **Toronto Island Ferry** ticket sales and redemptions for the next **15 minutes, 30 minutes, 1 hour and 2 hours**, delivered through an interactive Streamlit dashboard with uncertainty bands and built-in backtesting.
 
 🔗 **Live demo: http/127.0.0.1:8511/
