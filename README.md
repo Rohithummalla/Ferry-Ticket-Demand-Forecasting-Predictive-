@@ -6,7 +6,7 @@
 
 An end-to-end machine learning project that forecasts **Toronto Island Ferry** ticket sales and redemptions for the next **15 minutes, 30 minutes, 1 hour and 2 hours**, delivered through an interactive Streamlit dashboard with uncertainty bands and built-in backtesting.
 
-🔗 **Live demo: 127.0.0.1:8511/
+🔗 **Live demo: http/127.0.0.1:8511/
 
 ![Demand forecast on real ferry data](reports/figures/forecast_real_data.png)
 
