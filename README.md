@@ -90,6 +90,9 @@ Test-set **MAE** (tickets per 15-minute interval; lower is better). Best model p
 | Random Forest | **14.59** | **14.93** | **15.66** | **17.55** |
 | Gradient Boosting | 14.88 | 15.20 | 16.28 | 18.29 |
 
+<img width="1538" height="482" alt="Screenshot 2026-12-03 123450" src="https://github.com/user-attachments/assets/9574b000-49c1-4eb5-9162-c44488a160e6" />
+
+
 **Sales Count**
 
 | Model | 15 min | 30 min | 1 hour | 2 hours |
@@ -98,6 +101,9 @@ Test-set **MAE** (tickets per 15-minute interval; lower is better). Best model p
 | Moving Average (4) | 16.00 | 17.67 | 21.29 | 29.08 |
 | Random Forest | 14.50 | 14.87 | 15.71 | **17.04** |
 | Gradient Boosting | **14.46** | **14.77** | **15.64** | 17.14 |
+
+<img width="1561" height="476" alt="Screenshot 2026-12-03 123345" src="https://github.com/user-attachments/assets/b20d5437-31c9-4df6-a25b-fb0302b4bf64" />
+
 
 **Key findings**
 
